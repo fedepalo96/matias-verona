@@ -35,12 +35,8 @@
         };
     </script>
     <style>
-        .page-view {
-            min-height: calc(100vh - 80px);
-        }
-        .fade-in {
-            animation: fadeIn 0.35s ease-in-out;
-        }
+        .page-view { min-height: calc(100vh - 80px); }
+        .fade-in { animation: fadeIn 0.35s ease-in-out; }
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(8px); }
             to { opacity: 1; transform: translateY(0); }
@@ -60,7 +56,6 @@
 </head>
 <body class="bg-cream text-charcoal font-sans antialiased selection:bg-sage-200 selection:text-sage-900">
 
-    <!-- Navegación -->
     <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur border-b border-sage-200">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
             <a href="#inicio" data-target="inicio" class="nav-trigger font-serif text-xl sm:text-2xl font-bold tracking-tight text-sage-900">
@@ -120,6 +115,24 @@
             </div>
 
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+                    <div class="bg-sand/60 rounded-3xl p-7 border border-sage-200">
+                        <p class="text-xs uppercase tracking-widest text-sage-700 font-semibold mb-2">01 · Identidad</p>
+                        <h2 class="font-serif text-2xl font-bold text-sage-900 mb-2">Sobre mí</h2>
+                        <p class="text-sm text-charcoal/80 leading-relaxed">Recorrido, valores, autoconocimiento y el porqué de este CV online vivo.</p>
+                    </div>
+                    <div class="bg-sand/60 rounded-3xl p-7 border border-sage-200">
+                        <p class="text-xs uppercase tracking-widest text-sage-700 font-semibold mb-2">02 · Acompañamiento</p>
+                        <h2 class="font-serif text-2xl font-bold text-sage-900 mb-2">Coaching</h2>
+                        <p class="text-sm text-charcoal/80 leading-relaxed">Procesos de life coaching y coaching ejecutivo orientados a objetivos reales.</p>
+                    </div>
+                    <div class="bg-sand/60 rounded-3xl p-7 border border-sage-200">
+                        <p class="text-xs uppercase tracking-widest text-sage-700 font-semibold mb-2">03 · Reflexión</p>
+                        <h2 class="font-serif text-2xl font-bold text-sage-900 mb-2">Blog</h2>
+                        <p class="text-sm text-charcoal/80 leading-relaxed">Ensayos y relatos publicados en <code>posts/</code> con lectura en sección dedicada.</p>
+                    </div>
+                </div>
+
                 <div class="flex items-end justify-between gap-4 mb-8">
                     <div>
                         <p class="text-xs uppercase tracking-widest text-sage-700 font-semibold">Últimas publicaciones</p>
@@ -135,34 +148,72 @@
 
         <!-- PÁGINA 2: SOBRE MÍ -->
         <section id="page-sobre-mi" class="page-view hidden fade-in py-16 sm:py-24">
-            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-                <p class="text-xs uppercase tracking-widest text-sage-700 font-semibold">Sobre mí</p>
-                <h1 class="font-serif text-4xl font-bold text-sage-900">Matías Verona</h1>
-                <p class="text-lg text-charcoal/85 leading-relaxed">
-                    Apasionado por el autoconocimiento, el liderazgo consciente y el desarrollo humano. Este sitio reúne mi recorrido profesional, mis valores y las reflexiones que voy escribiendo en mi blog.
-                </p>
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+                <div class="space-y-3">
+                    <p class="text-xs uppercase tracking-widest text-sage-700 font-semibold">Sobre mí</p>
+                    <h1 class="font-serif text-4xl sm:text-5xl font-bold text-sage-900">Matías Verona</h1>
+                    <p class="text-lg text-charcoal/85 leading-relaxed">
+                        Apasionado por el autoconocimiento, el liderazgo consciente y el desarrollo humano. Este sitio reúne mi recorrido profesional, mis valores y las reflexiones que voy escribiendo en mi blog.
+                    </p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-sand/50 rounded-3xl p-7 border border-sage-200 space-y-2">
+                        <h2 class="font-serif text-2xl font-bold text-sage-900">Propósito</h2>
+                        <p class="text-sm text-charcoal/80 leading-relaxed">Acompañar a personas y equipos a alinear su acción cotidiana con lo que valoran, comunicando con claridad y empatía.</p>
+                    </div>
+                    <div class="bg-sand/50 rounded-3xl p-7 border border-sage-200 space-y-2">
+                        <h2 class="font-serif text-2xl font-bold text-sage-900">Enfoque</h2>
+                        <p class="text-sm text-charcoal/80 leading-relaxed">Procesos graduales, preguntas poderosas, responsabilidad personal y coherencia entre el decir y el hacer.</p>
+                    </div>
+                </div>
             </div>
         </section>
 
         <!-- PÁGINA 3: COACHING -->
         <section id="page-coaching" class="page-view hidden fade-in py-16 sm:py-24">
-            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-                <p class="text-xs uppercase tracking-widest text-sage-700 font-semibold">Acompañamiento</p>
-                <h1 class="font-serif text-4xl font-bold text-sage-900">Life Coaching &amp; Coaching Ejecutivo</h1>
-                <p class="text-lg text-charcoal/85 leading-relaxed">
-                    Procesos individuales y organizacionales orientados a clarificar objetivos, tomar decisiones coherentes y sostener cambios reales en el tiempo.
-                </p>
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+                <div class="space-y-3">
+                    <p class="text-xs uppercase tracking-widest text-sage-700 font-semibold">Acompañamiento</p>
+                    <h1 class="font-serif text-4xl sm:text-5xl font-bold text-sage-900">Life Coaching &amp; Coaching Ejecutivo</h1>
+                    <p class="text-lg text-charcoal/85 leading-relaxed">
+                        Procesos individuales y organizacionales orientados a clarificar objetivos, tomar decisiones coherentes y sostener cambios reales en el tiempo.
+                    </p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-sand/50 rounded-3xl p-7 border border-sage-200 space-y-2">
+                        <h2 class="font-serif text-2xl font-bold text-sage-900">Life Coaching</h2>
+                        <p class="text-sm text-charcoal/80 leading-relaxed">Transiciones vitales, propósito, toma de decisiones, hábitos sostenibles y gestión del cambio.</p>
+                    </div>
+                    <div class="bg-sand/50 rounded-3xl p-7 border border-sage-200 space-y-2">
+                        <h2 class="font-serif text-2xl font-bold text-sage-900">Coaching Ejecutivo</h2>
+                        <p class="text-sm text-charcoal/80 leading-relaxed">Liderazgo, comunicación, foco estratégico y desarrollo de competencias en entornos profesionales.</p>
+                    </div>
+                </div>
             </div>
         </section>
 
         <!-- PÁGINA 4: APRENDIZAJES -->
         <section id="page-aprendizajes" class="page-view hidden fade-in py-16 sm:py-24">
-            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-                <p class="text-xs uppercase tracking-widest text-sage-700 font-semibold">Recorrido</p>
-                <h1 class="font-serif text-4xl font-bold text-sage-900">Aprendizajes y Logros</h1>
-                <p class="text-lg text-charcoal/85 leading-relaxed">
-                    Experiencias académicas, laborales y personales que moldearon mi forma de trabajar, comunicar y liderar.
-                </p>
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+                <div class="space-y-3">
+                    <p class="text-xs uppercase tracking-widest text-sage-700 font-semibold">Recorrido</p>
+                    <h1 class="font-serif text-4xl sm:text-5xl font-bold text-sage-900">Aprendizajes y Logros</h1>
+                    <p class="text-lg text-charcoal/85 leading-relaxed">
+                        Experiencias académicas, laborales y personales que moldearon mi forma de trabajar, comunicar y liderar.
+                    </p>
+                </div>
+                <div class="space-y-4">
+                    <div class="bg-sand/50 rounded-3xl p-6 border border-sage-200">
+                        <p class="text-xs uppercase tracking-wider text-sage-700 font-semibold">Servicio y compromiso</p>
+                        <h2 class="font-serif text-xl font-bold text-sage-900 mt-1">Experiencia en hospitalidad y liderazgo en barra</h2>
+                        <p class="text-sm text-charcoal/80 mt-1">Responsabilidad bajo presión, atención al detalle y confianza ganada en equipos de alta rotación.</p>
+                    </div>
+                    <div class="bg-sand/50 rounded-3xl p-6 border border-sage-200">
+                        <p class="text-xs uppercase tracking-wider text-sage-700 font-semibold">Desarrollo continuo</p>
+                        <h2 class="font-serif text-xl font-bold text-sage-900 mt-1">Formación en coaching, lectura y escritura reflexiva</h2>
+                        <p class="text-sm text-charcoal/80 mt-1">Documentar aprendizajes en este blog como herramienta de claridad y vínculo profesional.</p>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -218,16 +269,30 @@
             <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
                 <p class="text-xs uppercase tracking-widest text-sage-700 font-semibold">Contacto</p>
                 <h1 class="font-serif text-4xl font-bold text-sage-900">Contactame</h1>
-                <p class="text-charcoal/80">
-                    ¿Querés conversar sobre coaching, proyectos o alguna entrada del blog? Escribime a través de tus canales habituales o LinkedIn.
+                <p class="text-charcoal/80 leading-relaxed">
+                    ¿Querés conversar sobre coaching, proyectos o alguna entrada del blog? Escribime a través de LinkedIn o compartí el enlace a este CV online.
                 </p>
+                <div class="bg-sand/60 rounded-3xl p-7 border border-sage-200 space-y-2 text-sm">
+                    <p class="font-semibold text-sage-900">Matías Verona</p>
+                    <p class="text-charcoal/75">Repositorio / Sitio: <code>fedepalo96/matias-verona</code></p>
+                </div>
             </div>
         </section>
     </main>
 
     <script>
-        let blogPosts = [];
-        let blogStatusMessage = 'Cargando entradas desde posts/...';
+        const fallbackPostManifest = [
+            { id: 'bienvenida', date: '2023-07-09', url: 'posts/2023-07-09-bienvenida.html', meta: 'matifverona · 9 jul 2023 · 3 min de lectura', title: '¡Te doy la bienvenida a mi blog! Mi Currículum Vitae Online', image: 'posts/images/2023-07-09-bienvenida-0.jpg' },
+            { id: 'bartender', date: '2023-08-15', url: 'posts/2023-08-15-bartender.html', meta: 'matifverona · 15 ago 2023 · 4 min de lectura', title: 'Mi experiencia como bartender', image: 'posts/images/2023-08-15-bartender-0.jpg' },
+            { id: 'proposito-trabajo', date: '2023-11-05', url: 'posts/2023-11-05-proposito-trabajo.html', meta: 'matifverona · 5 nov 2023 · 6 min de lectura', title: 'Propósito de vida: Servir a los demás con tu trabajo', image: 'posts/images/2023-11-05-proposito-trabajo-0.jpg' },
+            { id: 'desarrollo-personal', date: '2024-02-01', url: 'posts/2024-02-01-desarrollo-personal.html', meta: 'matifverona · 1 feb 2024 · 5 min de lectura', title: 'El fascinante e inspirador proceso del desarrollo personal', image: 'posts/images/2024-02-01-desarrollo-personal-0.jpg' },
+            { id: 'logro-objetivos', date: '2024-03-08', url: 'posts/2024-03-08-logro-objetivos.html', meta: 'matifverona · 8 mar 2024 · 5 min de lectura', title: 'Logro de objetivos: El resultado de un proceso', image: 'posts/images/2024-03-08-logro-objetivos-0.jpg' },
+            { id: 'resiliencia', date: '2024-05-12', url: 'posts/2024-05-12-resiliencia.html', meta: 'matifverona · 12 may 2024 · 3 min de lectura', title: 'La resiliencia se asoma entre las nubes', image: 'posts/images/2024-05-12-resiliencia-0.jpg' },
+            { id: 'decisiones', date: '2024-06-08', url: 'posts/2024-06-08-decisiones.html', meta: 'matifverona · 8 jun 2024 · 6 min de lectura', title: '¿Querés tomar algo? Sí, decisiones', image: 'posts/images/2024-06-08-decisiones-0.jpg' },
+            { id: 'mentalidad-disney', date: '2025-10-31', url: 'posts/2025-10-31-mentalidad-disney.html', meta: 'matifverona · 31 oct 2025 · 5 min de lectura', title: 'Mentalidad Disney, vida adulta', image: 'posts/images/2025-10-31-mentalidad-disney-0.jpg' }
+        ];
+
+        let blogPosts = [...fallbackPostManifest];
 
         const pageViews = document.querySelectorAll('.page-view');
         const navLinks = document.querySelectorAll('.nav-link');
@@ -331,7 +396,7 @@
 
             if (blogGrid) {
                 if (filtered.length === 0) {
-                    blogGrid.innerHTML = `<p class="text-center text-charcoal/70 py-10">${escapeHtml(blogStatusMessage)}</p>`;
+                    blogGrid.innerHTML = '<p class="text-center text-charcoal/70 py-10">No se encontraron entradas que coincidan con la búsqueda.</p>';
                 } else {
                     blogGrid.innerHTML = filtered.map((post) => {
                         const index = blogPosts.findIndex(p => p.id === post.id);
@@ -413,9 +478,7 @@
             }
 
             const firstH1 = article.querySelector('h1');
-            if (firstH1) {
-                firstH1.remove();
-            }
+            if (firstH1) firstH1.remove();
 
             let coverImage = '';
             article.querySelectorAll('img').forEach((img, idx) => {
@@ -429,12 +492,7 @@
                 }
             });
 
-            return {
-                title: titleFromDoc || postUrl,
-                meta: metaText,
-                image: coverImage,
-                articleHtml: article.innerHTML
-            };
+            return { title: titleFromDoc || postUrl, meta: metaText, image: coverImage, articleHtml: article.innerHTML };
         }
 
         async function loadEmbeddedPostHtml(url) {
@@ -498,72 +556,57 @@
         window.openBlogModal = openBlogPost;
         window.closeBlogModal = () => navigateTo('blog');
 
-        function detectGitHubRepo() {
+        async function loadBlogManifest() {
+            if (window.location.protocol === 'file:') return;
+            try {
+                const res = await fetch('posts/index.json', { cache: 'no-store' });
+                if (res.ok) {
+                    const data = await res.json();
+                    if (Array.isArray(data?.posts) && data.posts.length > 0) {
+                        blogPosts = data.posts;
+                        return;
+                    }
+                }
+            } catch (err) {}
+
             const hostMatch = window.location.hostname.match(/^([^.]+)\.github\.io$/i);
-            if (!hostMatch) return null;
+            if (!hostMatch) return;
             const owner = hostMatch[1];
             const pathParts = window.location.pathname.split('/').filter(Boolean);
             const repo = pathParts.length > 0 ? pathParts[0] : `${owner}.github.io`;
-            return { owner, repo };
-        }
 
-        async function discoverPostsFromGitHub() {
-            if (window.location.protocol === 'file:') {
-                blogStatusMessage = 'Abrí el sitio desde un servidor o GitHub Pages para detectar los HTML de posts/.';
-                return [];
-            }
+            try {
+                const apiRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/posts`, { cache: 'no-store' });
+                if (!apiRes.ok) return;
+                const items = await apiRes.json();
+                const htmlFiles = (Array.isArray(items) ? items : [])
+                    .filter(item => item && item.type === 'file' && /\.html$/i.test(item.name || ''))
+                    .sort((a, b) => a.name.localeCompare(b.name));
 
-            const repoInfo = detectGitHubRepo();
-            if (!repoInfo) {
-                blogStatusMessage = 'No se detectó la carpeta posts/ en este entorno.';
-                return [];
-            }
-
-            const apiUrl = `https://api.github.com/repos/${repoInfo.owner}/${repoInfo.repo}/contents/posts`;
-            const res = await fetch(apiUrl, { cache: 'no-store' });
-            if (!res.ok) {
-                blogStatusMessage = 'No se encontraron referencias en posts/.';
-                return [];
-            }
-
-            const items = await res.json();
-            const htmlFiles = (Array.isArray(items) ? items : [])
-                .filter(item => item && item.type === 'file' && /\.html$/i.test(item.name || ''))
-                .sort((a, b) => a.name.localeCompare(b.name));
-
-            const loaded = [];
-            for (const file of htmlFiles) {
-                const url = `posts/${file.name}`;
-                const rawHtml = await loadEmbeddedPostHtml(url);
-                if (!rawHtml) continue;
-                const parsed = parsePostHtml(rawHtml, url);
-                const dateMatch = file.name.match(/^(\d{4}-\d{2}-\d{2})-/);
-                const id = file.name.replace(/\.html$/i, '');
-                loaded.push({
-                    id,
-                    date: dateMatch ? dateMatch[1] : '',
-                    url,
-                    title: parsed.title,
-                    meta: parsed.meta,
-                    image: parsed.image
-                });
-            }
-
-            if (loaded.length === 0) {
-                blogStatusMessage = 'No se encontraron entradas HTML válidas en posts/.';
-            }
-            return loaded;
+                const discovered = [];
+                for (const file of htmlFiles) {
+                    const url = `posts/${file.name}`;
+                    const rawHtml = await loadEmbeddedPostHtml(url);
+                    if (!rawHtml) continue;
+                    const parsed = parsePostHtml(rawHtml, url);
+                    const dateMatch = file.name.match(/^(\d{4}-\d{2}-\d{2})-/);
+                    discovered.push({
+                        id: file.name.replace(/\.html$/i, ''),
+                        date: dateMatch ? dateMatch[1] : '',
+                        url,
+                        title: parsed.title,
+                        meta: parsed.meta,
+                        image: parsed.image
+                    });
+                }
+                if (discovered.length > 0) blogPosts = discovered;
+            } catch (err) {}
         }
 
         async function initBlog() {
             renderBlogViews();
-            const discovered = await discoverPostsFromGitHub();
-            if (discovered.length > 0) {
-                blogPosts = discovered;
-                renderBlogViews(blogSearch ? blogSearch.value : '');
-            } else {
-                renderBlogViews(blogSearch ? blogSearch.value : '');
-            }
+            await loadBlogManifest();
+            renderBlogViews(blogSearch ? blogSearch.value : '');
 
             const initialHash = window.location.hash.replace('#', '') || 'inicio';
             if (initialHash.startsWith('blog/')) {
