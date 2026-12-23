@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matías Verona - Sitio Web Personal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif']
+                    },
+                    colors: {
+                        sage: {
+                            50: '#F4F7F5',
+                            100: '#E6EDE8',
+                            200: '#CDD9D1',
+                            500: '#5C7C6B',
+                            700: '#355041',
+                            800: '#273B30',
+                            900: '#1A2921'
+                        },
+                        cream: '#FAF8F5',
+                        sand: '#EFECE6',
+                        charcoal: '#2B2B2B'
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        /* Animación suave para cambio de vista y revelado */
+        .fade-in {
+            animation: fadeIn 0.45s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .nav-link.active {
+            color: #355041;
+            font-weight: 700;
+            position: relative;
+        }
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #355041;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="bg-cream text-charcoal font-sans antialiased selection:bg-sage-200 selection:text-sage-900 flex flex-col min-h-screen">
+
+    <!-- 1. Header / Barra de navegación fija -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-cream/95 backdrop-blur-md border-b border-sage-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo / Nombre -->
+                <a href="#inicio" class="nav-trigger font-serif text-xl sm:text-2xl font-bold tracking-wider text-sage-900 uppercase" data-target="inicio">
+                    Matías Verona
+                </a>
+
+                <!-- Menú Desktop -->
+                <nav class="hidden lg:flex items-center space-x-7 text-sm font-medium text-charcoal/80">
+                    <a href="#inicio" class="nav-link nav-trigger active hover:text-sage-700 transition-colors" data-target="inicio">Inicio</a>
+                    <a href="#sobre-mi" class="nav-link nav-trigger hover:text-sage-700 transition-colors" data-target="sobre-mi">Sobre mi</a>
+                    <a href="#mi-cv" class="nav-link nav-trigger hover:text-sage-700 transition-colors" data-target="mi-cv">Mi CV</a>
+                    <a href="#aprendizajes" class="nav-link nav-trigger hover:text-sage-700 transition-colors" data-target="aprendizajes">Aprendizajes y Logros</a>
+                    <a href="#blog" class="nav-link nav-trigger hover:text-sage-700 transition-colors" data-target="blog">Blog</a>
+                    <a href="#contacto" class="nav-trigger px-5 py-2.5 rounded-full bg-sage-700 text-cream hover:bg-sage-800 transition-all shadow-sm" data-target="contacto">
+                        Contactame
+                    </a>
+                </nav>
+
+                <!-- Botón Menú Móvil -->
+                <button id="mobile-menu-btn" type="button" aria-label="Abrir menú" class="lg:hidden p-2.5 rounded-xl text-sage-900 hover:bg-sage-100 transition-colors">
+                    <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                    <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menú Desplegable Móvil -->
+        <div id="mobile-menu" class="lg:hidden hidden bg-cream border-b border-sage-200 shadow-lg">
+            <div class="px-4 pt-2 pb-6 space-y-2 text-base font-medium">
+                <a href="#inicio" class="mobile-link nav-trigger block px-4 py-3 rounded-xl hover:bg-sage-100 text-sage-900" data-target="inicio">Inicio</a>
+                <a href="#sobre-mi" class="mobile-link nav-trigger block px-4 py-3 rounded-xl hover:bg-sage-100 text-sage-900" data-target="sobre-mi">Sobre mi</a>
+                <a href="#mi-cv" class="mobile-link nav-trigger block px-4 py-3 rounded-xl hover:bg-sage-100 text-sage-900" data-target="mi-cv">Mi CV</a>
+                <a href="#aprendizajes" class="mobile-link nav-trigger block px-4 py-3 rounded-xl hover:bg-sage-100 text-sage-900" data-target="aprendizajes">Aprendizajes y Logros</a>
+                <a href="#blog" class="mobile-link nav-trigger block px-4 py-3 rounded-xl hover:bg-sage-100 text-sage-900" data-target="blog">Blog</a>
+                <a href="#contacto" class="mobile-link nav-trigger block px-4 py-3 mt-2 text-center rounded-full bg-sage-700 text-cream hover:bg-sage-800" data-target="contacto">Contactame</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenedor principal -->
+    <main class="flex-grow pt-20">
+
+        <!-- ========================================================= -->
+        <!-- PÁGINA 1: INICIO                                          -->
+        <!-- ========================================================= -->
+        <div id="page-inicio" class="page-view fade-in">
+            <!-- Hero con imagen de fondo -->
+            <section class="relative min-h-[75vh] flex items-center justify-center overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1600&q=80"
+                     alt="Cuaderno y pluma"
+                     onerror="this.src='https://placehold.co/1600x900/273B30/FAF8F5?text=Mat%C3%ADas+Verona'"
+                     class="absolute inset-0 w-full h-full object-cover">
+                <div class="absolute inset-0 bg-sage-900/60 backdrop-blur-[1px]"></div>
+
+                <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center text-cream py-20">
+                    <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight mb-4">
+                        ¡HOLA! SOY MATÍAS VERONA
+                    </h1>
+                    <p class="text-xl sm:text-2xl font-light text-sage-100 mb-10">
+                        Mi Website Personal
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                        <a href="#sobre-mi" class="nav-trigger w-full sm:w-auto px-8 py-3.5 rounded-full bg-sage-500 hover:bg-sage-700 text-cream font-medium transition-all shadow-md" data-target="sobre-mi">
+                            Sobre mí
+                        </a>
+                        <a href="#contacto" class="nav-trigger w-full sm:w-auto px-8 py-3.5 rounded-full bg-cream/15 hover:bg-cream/25 border border-cream/50 text-cream font-medium transition-all" data-target="contacto">
+                            Contactame
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Resumen Sobre mí -->
+            <section class="py-20 bg-cream">
+                <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-sage-900 mb-6">SOBRE MÍ</h2>
+                    <p class="text-base sm:text-lg text-charcoal/85 leading-relaxed mb-8">
+                        Me encanta describirme como una persona honesta, responsable y curiosa. En mi día a día, la honestidad es una característica que valoro enormemente, y por ende trato de fomentarla en cada una de mis relaciones profesionales y personales. Y también, desde pequeño, la curiosidad y la responsabilidad me han permitido aprender cosas nuevas y así desarrollarme para llegar a ser la persona que soy hoy.
+                    </p>
+                    <a href="#sobre-mi" class="nav-trigger inline-flex items-center gap-2 px-7 py-3 rounded-full bg-sage-700 text-cream hover:bg-sage-800 transition-colors font-medium text-sm" data-target="sobre-mi">
+                        Leer más &rarr;
+                    </a>
+                </div>
+            </section>
+
+            <!-- Mi Propósito de Vida -->
+            <section class="py-20 bg-sage-800 text-cream">
+                <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold mb-6">MI PROPÓSITO DE VIDA</h2>
+                    <p class="text-lg sm:text-xl font-light text-cream/90 leading-relaxed">
+                        Mi misión es acompañar a personas y organizaciones a crear y habitar espacios de bienestar y libertad, permitiendo disfrutar del momento presente mientras se motiva y fomenta la toma de acción y el direccionamiento de los recursos en busca de lograr los objetivos deseados. A través de mi compromiso y teniendo como base los valores de confianza, honestidad, responsabilidad y empatía, trabajo para brindar un espacio seguro para el desarrollo personal y organizacional.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Coaching -->
+            <section class="py-20 bg-sand/60">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                    <div class="max-w-4xl mx-auto text-center mb-14">
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-sage-900 mb-6">Coaching</h2>
+                        <p class="text-base sm:text-lg text-charcoal/85 leading-relaxed">
+                            El coaching lo veo como un proceso de transformación, un espacio donde mi rol como coach es acompañar y facilitar el logro de un objetivo significativo para el consultante que se establece al inicio del proceso, por lo tanto, cada una de las conversaciones y dinámicas propuestas son totalmente personalizadas y adecuadas a la situación. Aunque hay algunas diferencias en los mismos, estos procesos pueden enfocarse tanto para situaciones personales como laborales, y de hecho, el coaching organizacional es una rama muy solicitada en la actualidad.
+                        </p>
+                    </div>
+
+                    <!-- 3 pilares -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-14">
+                        <div class="bg-cream rounded-3xl overflow-hidden border border-sage-200 shadow-sm flex flex-col">
+                            <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=800&q=80"
+                                 alt="Identifica tu propósito"
+                                 onerror="this.src='https://placehold.co/600x400/E6EDE8/273B30?text=Prop%C3%B3sito'"
+                                 class="w-full h-48 object-cover">
+                            <div class="p-6 flex-grow">
+                                <h3 class="font-serif text-xl font-bold text-sage-900 mb-3">Identifica tu propósito</h3>
+                                <p class="text-sm text-charcoal/80 leading-relaxed">
+                                    Este proceso ayuda a reconocer o encontrar el sentido personal/organizacional, lo que va a permitir que puedas enfocar todos tus recursos en lo verdaderamente importante.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="bg-cream rounded-3xl overflow-hidden border border-sage-200 shadow-sm flex flex-col">
+                            <img src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=800&q=80"
+                                 alt="Inyecta motivación"
+                                 onerror="this.src='https://placehold.co/600x400/E6EDE8/273B30?text=Motivaci%C3%B3n'"
+                                 class="w-full h-48 object-cover">
+                            <div class="p-6 flex-grow">
+                                <h3 class="font-serif text-xl font-bold text-sage-900 mb-3">¡Inyecta motivación!</h3>
+                                <p class="text-sm text-charcoal/80 leading-relaxed">
+                                    En estas sesiones vas a poder conectar con la motivación necesaria para llevar a cabo las acciones que te permitan lograr tus objetivos. También vas a poder identificar tus recursos claves para motivar a tu equipo de trabajo.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="bg-cream rounded-3xl overflow-hidden border border-sage-200 shadow-sm flex flex-col">
+                            <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=800&q=80"
+                                 alt="Herramientas para tu día a día"
+                                 onerror="this.src='https://placehold.co/600x400/E6EDE8/273B30?text=Herramientas'"
+                                 class="w-full h-48 object-cover">
+                            <div class="p-6 flex-grow">
+                                <h3 class="font-serif text-xl font-bold text-sage-900 mb-3">Herramientas para tu día a día</h3>
+                                <p class="text-sm text-charcoal/80 leading-relaxed">
+                                    Al ser un proceso basado en el autoconocimiento y el desarrollo personal, las herramientas y distinciones aprendidas van a permanecer disponibles para ser aplicadas en tu día a día. Es por eso mismo que el coaching es un proceso de transformación.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-center mb-14">
+                        <a href="#contacto" class="nav-trigger inline-block px-8 py-3.5 rounded-full bg-sage-700 text-cream font-medium hover:bg-sage-800 transition-colors shadow-sm" data-target="contacto">
+                            ¡Quiero saber más!
+                        </a>
+                    </div>
+
+                    <!-- Cita Robin Sharma -->
+                    <div class="max-w-3xl mx-auto bg-sage-100/80 border-l-4 border-sage-700 rounded-r-3xl p-8 text-center sm:text-left">
+                        <blockquote class="font-serif italic text-xl sm:text-2xl text-sage-900 leading-relaxed mb-3">
+                            «Haz el bien y dejarás un rastro de virtud que ni el más violento paso del tiempo podrá borrar»
+                        </blockquote>
+                        <cite class="block text-sm font-semibold tracking-wider uppercase text-sage-700 not-italic">
+                            — Robin Sharma
+                        </cite>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Vista previa del Blog en Inicio -->
+            <section class="py-20 bg-cream">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+                        <div>
+                            <span class="text-sage-500 text-sm font-semibold tracking-widest uppercase">Reflexiones</span>
+                            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-sage-900 mt-1">Últimas entradas del Blog</h2>
+                        </div>
+                        <a href="#blog" class="nav-trigger text-sage-700 font-semibold hover:text-sage-900 transition-colors text-sm" data-target="blog">
+                            Ver todo el blog &rarr;
+                        </a>
+                    </div>
+
+                    <div id="home-blog-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8"></div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- PÁGINA 2: SOBRE MI                                        -->
+        <!-- ========================================================= -->
+        <div id="page-sobre-mi" class="page-view hidden fade-in py-16 sm:py-24 bg-cream">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <div class="lg:col-span-5">
+                        <div class="rounded-3xl overflow-hidden shadow-xl border border-sage-200 aspect-[4/5] bg-sage-100">
+                            <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=900&q=80"
+                                 alt="Matías Verona - Reflexión"
+                                 onerror="this.src='https://placehold.co/600x750/CDD9D1/1A2921?text=Mat%C3%ADas+Verona'"
+                                 class="w-full h-full object-cover">
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 space-y-6">
+                        <div>
+                            <span class="text-sage-500 text-sm font-semibold tracking-widest uppercase">Sobre mi</span>
+                            <h1 class="font-serif text-4xl sm:text-5xl font-bold text-sage-900 mt-2">¡Hola!</h1>
+                        </div>
+
+                        <p class="text-base sm:text-lg text-charcoal/85 leading-relaxed">
+                            Me encanta describirme como una persona honesta, responsable y curiosa. En mi día a día, la honestidad es una característica que valoro enormemente, y por ende trato de fomentarla en cada una de mis relaciones profesionales y personales. Y también, desde pequeño, la curiosidad me ha permitido aprender cosas nuevas y desarrollarme como persona.
+                        </p>
+
+                        <p class="text-base sm:text-lg text-charcoal/85 leading-relaxed">
+                            Me apasiona escuchar a las personas hablar de sus gustos, deseos y objetivos, y acompañarlos en lo posible para que puedan lograrlos. Sumado a mi apertura a la reflexión y auto-observación, esto me permitió descubrir mi vocación por el coaching y el desarrollo personal. Al mismo tiempo, mi admiración por el gran impacto que pueden generar las organizaciones en la sociedad me llevó a incursionar en el campo organizacional.
+                        </p>
+
+                        <p class="text-base sm:text-lg text-charcoal/85 leading-relaxed">
+                            En mi tiempo libre me gusta disfrutar de ver y practicar deportes, principalmente el fútbol y el vóley. También disfruto de pasar tiempo con familia y amigos, y leer libros de desarrollo personal.
+                        </p>
+
+                        <div class="pt-4">
+                            <h2 class="text-xs font-semibold uppercase tracking-widest text-sage-700 mb-3">Valores que me guían</h2>
+                            <div class="flex flex-wrap gap-2.5">
+                                <span class="px-4 py-2 rounded-full bg-sage-100 text-sage-800 border border-sage-200 text-sm font-medium">Honestidad</span>
+                                <span class="px-4 py-2 rounded-full bg-sage-100 text-sage-800 border border-sage-200 text-sm font-medium">Responsabilidad</span>
+                                <span class="px-4 py-2 rounded-full bg-sage-100 text-sage-800 border border-sage-200 text-sm font-medium">Curiosidad</span>
+                                <span class="px-4 py-2 rounded-full bg-sage-100 text-sage-800 border border-sage-200 text-sm font-medium">Confianza</span>
+                                <span class="px-4 py-2 rounded-full bg-sage-100 text-sage-800 border border-sage-200 text-sm font-medium">Empatía</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- PÁGINA 3: MI CV                                           -->
+        <!-- ========================================================= -->
+        <div id="page-mi-cv" class="page-view hidden fade-in py-16 sm:py-24 bg-sand/50">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-14">
+                    <span class="text-sage-500 text-sm font-semibold tracking-widest uppercase">Mi trayectoria</span>
+                    <h1 class="font-serif text-4xl sm:text-5xl font-bold text-sage-900 mt-2">Mi CV</h1>
+                </div>
+
+                <!-- Filosofía de trabajo -->
+                <div class="bg-sage-800 text-cream rounded-3xl p-8 sm:p-10 shadow-lg mb-16">
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold mb-6">MI FILOSOFÍA DE TRABAJO</h2>
+                    <p class="text-cream/90 text-base sm:text-lg leading-relaxed mb-4">
+                        Lo principal a destacar es que los valores que rigen mi vida influyen en mis decisiones, acciones y relaciones, por lo tanto están siempre presentes en cada empresa en la que participé y cada puesto que ocupé.
+                    </p>
+                    <p class="text-cream/90 text-base sm:text-lg leading-relaxed">
+                        Además de esto, hay algunas otras características que me han resultado valiosas. Una es la <strong>adaptabilidad</strong>, ya que entiendo que las necesidades laborales pueden variar, por lo tanto busco adaptarme rápidamente a nuevas situaciones. Otra muy importante para mí es mi capacidad de <strong>trabajar en equipo</strong>, fomentando un entorno amigable y colaborativo que trabaje en conjunto para lograr sus objetivos. También me ha resultado fundamental mi capacidad de <strong>comunicar</strong>, partiendo de una escucha atenta y activa para así poder generar vínculos y relaciones con una comunicación clara y efectiva.
+                    </p>
+                </div>
+
+                <!-- Experiencias Profesionales -->
+                <h2 class="font-serif text-3xl font-bold text-sage-900 mb-10 text-center">EXPERIENCIAS PROFESIONALES</h2>
+                <div class="relative border-l-2 border-sage-200 ml-3 sm:ml-6 space-y-8">
+                    <!-- Analista comercial -->
+                    <div class="relative pl-8 sm:pl-10">
+                        <span class="absolute -left-[9px] top-6 w-4 h-4 rounded-full bg-sage-700 ring-4 ring-sand"></span>
+                        <div class="bg-cream rounded-2xl p-6 border border-sage-200 shadow-sm">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <h3 class="font-serif text-xl font-bold text-sage-900">Analista comercial</h3>
+                                <span class="px-3 py-1 rounded-full bg-sage-100 text-sage-800 text-xs font-semibold uppercase tracking-wider">Actualidad</span>
+                            </div>
+                            <p class="text-sm sm:text-base text-charcoal/80 leading-relaxed">
+                                Esta nueva posición me ha permitido otorgar valor a la empresa con nuevas tareas y asumiendo nuevas responsabilidades. Facilitando la toma de decisiones por parte de la gerencia comercial colaborando con la optimización de los procesos, análisis de ventas y con la implementación de medidas comerciales. Además asistiendo a los representantes comerciales, recepcionando pedidos y realizando seguimiento a los mismos.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Asistente administrativo – comercial -->
+                    <div class="relative pl-8 sm:pl-10">
+                        <span class="absolute -left-[9px] top-6 w-4 h-4 rounded-full bg-sage-500 ring-4 ring-sand"></span>
+                        <div class="bg-cream rounded-2xl p-6 border border-sage-200 shadow-sm">
+                            <h3 class="font-serif text-xl font-bold text-sage-900 mb-2">Asistente administrativo – comercial</h3>
+                            <p class="text-sm sm:text-base text-charcoal/80 leading-relaxed">
+                                Este empleo ha sido una gran etapa de crecimiento para mi carrera profesional; desde el día que comencé en la empresa he aprendido infinidad de tareas y he asumido cada vez más responsabilidades. Comencé como auxiliar bancario y en 2 años logré ser promovido a asistente administrativo-comercial, trabajando directamente con la gerencia realizando tareas operativas.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Coach profesional y organizacional -->
+                    <div class="relative pl-8 sm:pl-10">
+                        <span class="absolute -left-[9px] top-6 w-4 h-4 rounded-full bg-sage-500 ring-4 ring-sand"></span>
+                        <div class="bg-cream rounded-2xl p-6 border border-sage-200 shadow-sm">
+                            <h3 class="font-serif text-xl font-bold text-sage-900 mb-2">Coach profesional y organizacional</h3>
+                            <p class="text-sm sm:text-base text-charcoal/80 leading-relaxed">
+                                El coaching marcó un antes y un después en mi vida, me permitió conectar con mi sentido de propósito. Es por eso que, desde el momento que obtuve el certificado habilitante, he brindado sesiones de coaching personales acompañando a los consultantes a lograr el aprendizaje transformacional que están buscando.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Docente Voluntario -->
+                    <div class="relative pl-8 sm:pl-10">
+                        <span class="absolute -left-[9px] top-6 w-4 h-4 rounded-full bg-sage-500 ring-4 ring-sand"></span>
+                        <div class="bg-cream rounded-2xl p-6 border border-sage-200 shadow-sm">
+                            <h3 class="font-serif text-xl font-bold text-sage-900 mb-2">Docente Voluntario</h3>
+                            <p class="text-sm sm:text-base text-charcoal/80 leading-relaxed">
+                                Durante mi proceso de aprendizaje y certificación como coach, siempre manifesté mi pasión por esta disciplina. Observando esto, desde el instituto me han propuesto colaborar con el cursado de las siguientes formaciones, dando asistencia al equipo docente y acompañando a los estudiantes a tener una gran experiencia durante su cursado.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Bartender -->
+                    <div class="relative pl-8 sm:pl-10">
+                        <span class="absolute -left-[9px] top-6 w-4 h-4 rounded-full bg-sage-500 ring-4 ring-sand"></span>
+                        <div class="bg-cream rounded-2xl p-6 border border-sage-200 shadow-sm">
+                            <h3 class="font-serif text-xl font-bold text-sage-900 mb-2">Bartender</h3>
+                            <p class="text-sm sm:text-base text-charcoal/80 leading-relaxed">
+                                Desde que tengo memoria me ha gustado aprender de diversos rubros y temáticas. Mientras me encontraba estudiando ingeniería industrial, uno de los cursos que realicé fue el de bartender. Esta capacitación me abrió las puertas a conseguir un trabajo en una reconocida discoteca de mi ciudad. Esto fue muy valioso para mí porque fue mi primer trabajo fijo, además de que me permitió continuar con mis estudios.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Atención al público -->
+                    <div class="relative pl-8 sm:pl-10">
+                        <span class="absolute -left-[9px] top-6 w-4 h-4 rounded-full bg-sage-500 ring-4 ring-sand"></span>
+                        <div class="bg-cream rounded-2xl p-6 border border-sage-200 shadow-sm">
+                            <h3 class="font-serif text-xl font-bold text-sage-900 mb-2">Atención al público</h3>
+                            <p class="text-sm sm:text-base text-charcoal/80 leading-relaxed">
+                                Esta ha sido mi primera experiencia laboral. Al terminar la secundaria y en mis primeros años de estudio tuve la oportunidad de colaborar con la atención al público en un comercio familiar. Gracias a esta oportunidad, pude aprovechar algunos períodos de vacaciones y días libres para ganar mis primeras experiencias en el rubro y poder tener mis primeros ingresos.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Colaborador Voluntario -->
+                    <div class="relative pl-8 sm:pl-10">
+                        <span class="absolute -left-[9px] top-6 w-4 h-4 rounded-full bg-sage-500 ring-4 ring-sand"></span>
+                        <div class="bg-cream rounded-2xl p-6 border border-sage-200 shadow-sm">
+                            <h3 class="font-serif text-xl font-bold text-sage-900 mb-2">Colaborador Voluntario</h3>
+                            <p class="text-sm sm:text-base text-charcoal/80 leading-relaxed">
+                                Un gran desafío para mí fue colaborar como voluntario en una ONG acompañando a estudiantes del secundario a armar su propio emprendimiento. Nunca había vivido la experiencia de dar clases anteriormente, y tampoco coordinar a un equipo de trabajo. Sin dudas fue una experiencia súper enriquecedora.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-14">
+                    <a href="#contacto" class="nav-trigger inline-block px-8 py-3.5 rounded-full bg-sage-700 text-cream font-medium hover:bg-sage-800 transition-colors shadow-sm" data-target="contacto">
+                        ¡Contactame!
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- PÁGINA 4: APRENDIZAJES Y LOGROS                           -->
+        <!-- ========================================================= -->
+        <div id="page-aprendizajes" class="page-view hidden fade-in py-16 sm:py-24 bg-cream">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-14">
+                    <span class="text-sage-500 text-sm font-semibold tracking-widest uppercase">Formación</span>
+                    <h1 class="font-serif text-4xl sm:text-5xl font-bold text-sage-900 mt-2">Aprendizajes y Logros</h1>
+                </div>
+
+                <!-- Educación -->
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-sage-900 mb-6">Educación</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+                    <div class="bg-sand/50 rounded-3xl p-8 border border-sage-200 shadow-sm">
+                        <span class="inline-block px-3 py-1 rounded-full bg-sage-700 text-cream text-xs font-semibold uppercase tracking-wider mb-4">Ingeniería</span>
+                        <h3 class="font-serif text-2xl font-bold text-sage-900 mb-2">INGENIERÍA INDUSTRIAL</h3>
+                        <p class="text-charcoal/85 leading-relaxed">
+                            Estudié en la Universidad Nacional de Rosario alcanzando la titulación intermedia «Bachiller en ciencias de la ingeniería» con más del 60% de las materias aprobadas.
+                        </p>
+                    </div>
+
+                    <div class="bg-sand/50 rounded-3xl p-8 border border-sage-200 shadow-sm">
+                        <span class="inline-block px-3 py-1 rounded-full bg-sage-700 text-cream text-xs font-semibold uppercase tracking-wider mb-4">Coaching</span>
+                        <h3 class="font-serif text-2xl font-bold text-sage-900 mb-2">COACHING PROFESIONAL Y ORGANIZACIONAL</h3>
+                        <p class="text-charcoal/85 leading-relaxed">
+                            Estudié en el Instituto DASEIN, certificación con aval de la AEAPro. La titulación de organizacional es con especialización en coaching ejecutivo.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Otros cursos y logros -->
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-sage-900 mb-6">Otros cursos y logros</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-white rounded-2xl p-6 border border-sage-200 shadow-sm">
+                        <h3 class="font-serif text-lg font-bold text-sage-900 mb-2">PNL</h3>
+                        <p class="text-sm text-charcoal/80 leading-relaxed">Practitioner en Programación Neuro-Lingüística. Me permite sumar herramientas para lograr un acompañamiento efectivo.</p>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 border border-sage-200 shadow-sm">
+                        <h3 class="font-serif text-lg font-bold text-sage-900 mb-2">Bienestar organizacional</h3>
+                        <p class="text-sm text-charcoal/80 leading-relaxed">Curso en el centro de E-learning de UTN. Para trabajar el liderazgo y clima organizacional.</p>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 border border-sage-200 shadow-sm">
+                        <h3 class="font-serif text-lg font-bold text-sage-900 mb-2">Oratoria</h3>
+                        <p class="text-sm text-charcoal/80 leading-relaxed">Curso en el instituto INADEE para mejorar mis habilidades comunicacionales.</p>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 border border-sage-200 shadow-sm">
+                        <h3 class="font-serif text-lg font-bold text-sage-900 mb-2">Stand Up</h3>
+                        <p class="text-sm text-charcoal/80 leading-relaxed">Curso de Stand Up en la asociación de graduados UTN. Me permitió realizar 2 presentaciones.</p>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 border border-sage-200 shadow-sm">
+                        <h3 class="font-serif text-lg font-bold text-sage-900 mb-2">First Certificate</h3>
+                        <p class="text-sm text-charcoal/80 leading-relaxed">Examen internacional de la Universidad de Cambridge que certifica nivel B2 de Inglés.</p>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 border border-sage-200 shadow-sm">
+                        <h3 class="font-serif text-lg font-bold text-sage-900 mb-2">Portugués Elemental</h3>
+                        <p class="text-sm text-charcoal/80 leading-relaxed">Examen de certificación de primer año de Portugués paulista. Nivel A1.</p>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 border border-sage-200 shadow-sm">
+                        <h3 class="font-serif text-lg font-bold text-sage-900 mb-2">Bartender</h3>
+                        <p class="text-sm text-charcoal/80 leading-relaxed">Curso de barman que me permitió incursionar profesionalmente en el mundo de la coctelería.</p>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 border border-sage-200 shadow-sm">
+                        <h3 class="font-serif text-lg font-bold text-sage-900 mb-2">Deportista destacado</h3>
+                        <p class="text-sm text-charcoal/80 leading-relaxed">Premio otorgado al practicar vóley, por el compromiso y compañerismo demostrado.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- PÁGINA 5: BLOG                                            -->
+        <!-- ========================================================= -->
+        <div id="page-blog" class="page-view hidden fade-in py-16 sm:py-24 bg-sand/40">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-sage-200 mb-10">
+                    <div>
+                        <span class="text-sage-500 text-sm font-semibold tracking-widest uppercase">Artículos · Orden cronológico</span>
+                        <h1 class="font-serif text-4xl sm:text-5xl font-bold text-sage-900 mt-2">Todas las entradas</h1>
+                        <p class="text-charcoal/70 mt-2 text-sm sm:text-base">De la publicación más antigua a la más reciente · Haz clic en cualquiera para leerla completa</p>
+                    </div>
+                    <div class="w-full md:w-72">
+                        <label for="blog-search" class="sr-only">Buscar entradas</label>
+                        <input id="blog-search" type="search" placeholder="Buscar en el blog..."
+                               class="w-full px-4 py-2.5 rounded-xl bg-cream border border-sage-200 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500">
+                    </div>
+                </div>
+
+                <!-- Contenedor generado dinámicamente desde blogPosts -->
+                <div id="blog-grid" class="space-y-6"></div>
+            </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- PÁGINA 6: CONTACTAME                                      -->
+        <!-- ========================================================= -->
+        <div id="page-contacto" class="page-view hidden fade-in py-16 sm:py-24 bg-cream">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <span class="text-sage-500 text-sm font-semibold tracking-widest uppercase">Contacto</span>
+                    <h1 class="font-serif text-4xl sm:text-5xl font-bold text-sage-900 mt-2">¡Entremos en contacto!</h1>
+                </div>
+
+                <form id="contact-form" class="bg-sand/50 rounded-3xl p-8 sm:p-10 border border-sage-200 shadow-sm space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label for="nombre" class="block text-sm font-medium text-sage-900 mb-2">Nombre *</label>
+                            <input type="text" id="nombre" required placeholder="Tu nombre"
+                                   class="w-full px-4 py-3 rounded-xl bg-cream border border-sage-200 focus:outline-none focus:ring-2 focus:ring-sage-500">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-sage-900 mb-2">Email *</label>
+                            <input type="email" id="email" required placeholder="tu@email.com"
+                                   class="w-full px-4 py-3 rounded-xl bg-cream border border-sage-200 focus:outline-none focus:ring-2 focus:ring-sage-500">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="asunto" class="block text-sm font-medium text-sage-900 mb-2">Asunto</label>
+                        <input type="text" id="asunto" placeholder="¿Sobre qué te gustaría conversar?"
+                               class="w-full px-4 py-3 rounded-xl bg-cream border border-sage-200 focus:outline-none focus:ring-2 focus:ring-sage-500">
+                    </div>
+
+                    <div>
+                        <label for="mensaje" class="block text-sm font-medium text-sage-900 mb-2">Mensaje</label>
+                        <textarea id="mensaje" rows="5" placeholder="Escribí tu mensaje acá..."
+                                  class="w-full px-4 py-3 rounded-xl bg-cream border border-sage-200 focus:outline-none focus:ring-2 focus:ring-sage-500"></textarea>
+                    </div>
+
+                    <div id="form-feedback" class="hidden rounded-xl p-4 text-sm font-medium"></div>
+
+                    <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-sage-700 text-cream font-medium hover:bg-sage-800 transition-colors shadow-sm">
+                        Enviar mensaje
+                    </button>
+                </form>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-sage-900 text-cream/90 py-10 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="font-serif text-xl font-bold tracking-wider mb-2">Matías Verona</p>
+            <p class="text-xs sm:text-sm text-cream/70">© 2026 por Matías Verona. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Modal de Lectura del Blog -->
+    <div id="blog-modal" class="fixed inset-0 z-50 hidden bg-sage-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-cream rounded-3xl max-w-3xl w-full max-h-[85vh] overflow-hidden border border-sage-200 shadow-2xl flex flex-col">
+            <div class="flex items-start justify-between gap-4 p-6 border-b border-sage-200">
+                <div>
+                    <p id="modal-meta" class="text-xs text-sage-700 font-medium mb-1"></p>
+                    <h2 id="modal-title" class="font-serif text-2xl font-bold text-sage-900"></h2>
+                </div>
+                <button type="button" onclick="closeBlogModal()" aria-label="Cerrar artículo" class="p-2 rounded-xl text-sage-800 hover:bg-sage-100 transition-colors">
+                    &times;
+                </button>
+            </div>
+            <div id="modal-body" class="p-6 overflow-y-auto space-y-4 text-charcoal/85 text-sm sm:text-base leading-relaxed"></div>
+        </div>
+    </div>
+
+    <script>
+        // --- Navegación entre vistas ---
+        const pageViews = document.querySelectorAll('.page-view');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const menuIconOpen = document.getElementById('menu-icon-open');
+        const menuIconClose = document.getElementById('menu-icon-close');
+
+        function navigateTo(targetId) {
+            const normalized = targetId === 'aprendizajes-y-logros' ? 'aprendizajes' : targetId;
+            const targetView = document.getElementById(`page-${normalized}`) || document.getElementById('page-inicio');
+
+            pageViews.forEach(view => view.classList.add('hidden'));
+            if (targetView) {
+                targetView.classList.remove('hidden');
+                targetView.classList.remove('fade-in');
+                void targetView.offsetWidth;
+                targetView.classList.add('fade-in');
+            }
+
+            navLinks.forEach(link => {
+                link.classList.toggle('active', link.dataset.target === normalized);
+            });
+
+            if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.add('hidden');
+                if (menuIconOpen) menuIconOpen.classList.remove('hidden');
+                if (menuIconClose) menuIconClose.classList.add('hidden');
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        document.querySelectorAll('.nav-trigger').forEach(trigger => {
+            trigger.addEventListener('click', (e) => {
+                const target = trigger.dataset.target;
+                if (target) {
+                    e.preventDefault();
+                    navigateTo(target);
+                    history.replaceState(null, '', `#${target}`);
+                }
+            });
+        });
+
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                const isHidden = mobileMenu.classList.toggle('hidden');
+                if (menuIconOpen) menuIconOpen.classList.toggle('hidden', !isHidden);
+                if (menuIconClose) menuIconClose.classList.toggle('hidden', isHidden);
+            });
+        }
+
+        // --- Blog (carga dinámica desde posts/index.json + fallback local en orden cronológico) ---
+        const BLOG_INDEX_URL = 'posts/index.json';
+
+        const fallbackPostManifest = [
+            {
+                id: 'bienvenida',
+                date: '2023-07-09',
+                url: 'posts/2023-07-09-bienvenida.html',
+                meta: 'matifverona · 9 jul 2023 · 3 min de lectura',
+                title: '¡Te doy la bienvenida a mi blog! Mi Currículum Vitae Online',
+                image: 'posts/images/2023-07-09-bienvenida-0.jpg'
+            },
+            {
+                id: 'bartender',
+                date: '2023-08-15',
+                url: 'posts/2023-08-15-bartender.html',
+                meta: 'matifverona · 15 ago 2023 · 4 min de lectura',
+                title: 'Mi experiencia como bartender',
+                image: 'posts/images/2023-08-15-bartender-0.jpg'
+            },
+            {
+                id: 'proposito-trabajo',
+                date: '2023-11-05',
+                url: 'posts/2023-11-05-proposito-trabajo.html',
+                meta: 'matifverona · 5 nov 2023 · 6 min de lectura',
+                title: 'Propósito de vida: Servir a los demás con tu trabajo',
+                image: 'posts/images/2023-11-05-proposito-trabajo-0.jpg'
+            },
+            {
+                id: 'desarrollo-personal',
+                date: '2024-02-01',
+                url: 'posts/2024-02-01-desarrollo-personal.html',
+                meta: 'matifverona · 1 feb 2024 · 5 min de lectura',
+                title: 'El fascinante e inspirador proceso del desarrollo personal',
+                image: 'posts/images/2024-02-01-desarrollo-personal-0.jpg'
+            },
+            {
+                id: 'logro-objetivos',
+                date: '2024-03-08',
+                url: 'posts/2024-03-08-logro-objetivos.html',
+                meta: 'matifverona · 8 mar 2024 · 5 min de lectura',
+                title: 'Logro de objetivos: El resultado de un proceso',
+                image: 'posts/images/2024-03-08-logro-objetivos-0.jpg'
+            },
+            {
+                id: 'resiliencia',
+                date: '2024-05-12',
+                url: 'posts/2024-05-12-resiliencia.html',
+                meta: 'matifverona · 12 may 2024 · 3 min de lectura',
+                title: 'La resiliencia se asoma entre las nubes',
+                image: 'posts/images/2024-05-12-resiliencia-0.jpg'
+            },
+            {
+                id: 'decisiones',
+                date: '2024-06-08',
+                url: 'posts/2024-06-08-decisiones.html',
+                meta: 'matifverona · 8 jun 2024 · 6 min de lectura',
+                title: '¿Querés tomar algo? Sí, decisiones',
+                image: 'posts/images/2024-06-08-decisiones-0.jpg'
+            },
+            {
+                id: 'mentalidad-disney',
+                date: '2025-10-31',
+                url: 'posts/2025-10-31-mentalidad-disney.html',
+                meta: 'matifverona · 31 oct 2025 · 5 min de lectura',
+                title: 'Mentalidad Disney, vida adulta',
+                image: 'posts/images/2025-10-31-mentalidad-disney-0.jpg'
+            }
+        ];
+
+        let blogPosts = [...fallbackPostManifest].sort((a, b) => a.date.localeCompare(b.date));
+        let blogSearchQuery = '';
+
+        const blogGrid = document.getElementById('blog-grid');
+        const homeBlogGrid = document.getElementById('home-blog-grid');
+        const blogSearchInput = document.getElementById('blog-search');
+
+        function renderPostCover(post, heightClass) {
+            return `
+                <div class="relative w-full ${heightClass} bg-sage-900 flex items-center justify-center overflow-hidden">
+                    <img src="${post.image}"
+                         alt="${post.title}"
+                         onload="this.nextElementSibling.classList.add('hidden')"
+                         onerror="this.classList.add('hidden')"
+                         class="w-full h-full object-cover hover:scale-[1.02] transition-transform duration-300">
+                    <div class="absolute inset-0 flex flex-col items-center justify-center px-4 text-center text-cream/80 bg-sage-900">
+                        <span class="text-xs uppercase tracking-widest text-sage-200 font-semibold">Imagen no disponible</span>
+                        <span class="text-[11px] text-cream/60 mt-1 break-all">${post.image || ''}</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderBlogViews() {
+            if (blogGrid) {
+                const q = blogSearchQuery.trim().toLowerCase();
+                const filtered = q
+                    ? blogPosts.filter(p =>
+                        p.title.toLowerCase().includes(q) ||
+                        p.meta.toLowerCase().includes(q) ||
+                        (p.url || '').toLowerCase().includes(q)
+                    )
+                    : blogPosts;
+
+                if (!filtered.length) {
+                    blogGrid.innerHTML = `
+                        <div class="bg-cream rounded-3xl p-10 text-center border border-sage-200">
+                            <p class="font-serif text-xl text-sage-900 mb-2">No se encontraron entradas</p>
+                            <p class="text-sm text-charcoal/70">Probá con otra palabra clave en el buscador.</p>
+                        </div>
+                    `;
+                } else {
+                    blogGrid.innerHTML = filtered.map((post) => {
+                        const index = blogPosts.findIndex(p => p.id === post.id);
+                        return `
+                            <article class="bg-cream rounded-3xl overflow-hidden border border-sage-200 shadow-sm hover:shadow-md transition-all grid grid-cols-1 md:grid-cols-12">
+                                <a href="#blog" onclick="event.preventDefault(); openBlogModal(${index});" class="md:col-span-5 block bg-sage-900 overflow-hidden">
+                                    ${renderPostCover(post, 'h-56 md:h-full')}
+                                </a>
+                                <div class="md:col-span-7 p-6 sm:p-8 flex flex-col justify-between">
+                                    <div>
+                                        <div class="flex items-center gap-3 mb-4">
+                                            <span class="w-9 h-9 rounded-full bg-sage-700 text-cream font-serif font-bold text-sm flex items-center justify-center shrink-0">M</span>
+                                            <div class="text-xs text-charcoal/70 leading-tight">
+                                                <p class="font-semibold text-sage-900">matifverona</p>
+                                                <p>${post.meta.replace(/^matifverona\s*·\s*/, '')}</p>
+                                            </div>
+                                        </div>
+                                        <h2 class="font-serif text-2xl font-bold text-sage-900 mb-2">
+                                            <button type="button" onclick="openBlogModal(${index})" class="text-left hover:text-sage-700 transition-colors">
+                                                ${post.title}
+                                            </button>
+                                        </h2>
+                                        <p class="text-xs text-charcoal/60 break-all">Referencia: <code class="px-1.5 py-0.5 rounded bg-sage-100 text-sage-900">${post.url}</code></p>
+                                    </div>
+                                    <div class="pt-5 mt-5 border-t border-sage-200/80 flex items-center justify-between text-xs text-charcoal/65">
+                                        <span>Archivo HTML externo</span>
+                                        <button type="button" onclick="openBlogModal(${index})" class="font-semibold text-sage-700 hover:text-sage-900 text-sm">
+                                            Leer entrada &rarr;
+                                        </button>
+                                    </div>
+                                </div>
+                            </article>
+                        `;
+                    }).join('');
+                }
+            }
+
+            if (homeBlogGrid) {
+                const latestThree = blogPosts.slice(-3);
+                homeBlogGrid.innerHTML = latestThree.map((post) => {
+                    const realIndex = blogPosts.findIndex(p => p.id === post.id);
+                    return `
+                        <article class="bg-sand/40 rounded-3xl overflow-hidden border border-sage-200 hover:shadow-md transition-all flex flex-col">
+                            ${renderPostCover(post, 'h-44')}
+                            <div class="p-6 flex flex-col flex-grow">
+                                <span class="text-xs text-sage-700 font-medium mb-2">${post.meta}</span>
+                                <h3 class="font-serif text-xl font-bold text-sage-900 mb-2">${post.title}</h3>
+                                <p class="text-xs text-charcoal/60 break-all mb-4 flex-grow">${post.url}</p>
+                                <button type="button" onclick="openBlogModal(${realIndex})" class="text-left text-sm font-semibold text-sage-700 hover:text-sage-900">
+                                    Leer entrada &rarr;
+                                </button>
+                            </div>
+                        </article>
+                    `;
+                }).join('');
+            }
+        }
+
+        async function loadBlogIndexFromRepo() {
+            try {
+                if (window.location.protocol === 'file:') return;
+                const res = await fetch(BLOG_INDEX_URL, { cache: 'no-store' });
+                if (!res.ok) return;
+                const data = await res.json();
+                const list = Array.isArray(data) ? data : data.posts;
+                if (!Array.isArray(list) || list.length === 0) return;
+
+                const fallbackById = new Map(fallbackPostManifest.map(p => [p.id, p]));
+                const merged = list.map(item => {
+                    const fb = fallbackById.get(item.id) || {};
+                    return {
+                        id: item.id || item.date || item.url,
+                        date: item.date || fb.date || '2023-01-01',
+                        url: item.url || fb.url || '',
+                        meta: item.meta || fb.meta || '',
+                        title: item.title || fb.title || 'Entrada de blog',
+                        image: item.image || fb.image || ''
+                    };
+                });
+
+                blogPosts = merged.sort((a, b) => a.date.localeCompare(b.date));
+                renderBlogViews();
+            } catch (err) {
+                // Mantiene el manifiesto de referencia si aún no existe posts/index.json
+            }
+        }
+
+        async function loadBlogIndexFromRepo() {
+            try {
+                if (window.location.protocol === 'file:') return;
+                const res = await fetch(BLOG_INDEX_URL, { cache: 'no-store' });
+                if (!res.ok) return;
+                const data = await res.json();
+                const list = Array.isArray(data) ? data : data.posts;
+                if (!Array.isArray(list) || list.length === 0) return;
+
+                const fallbackById = new Map(fallbackPostManifest.map(p => [p.id, p]));
+                const merged = list.map(item => {
+                    const fb = fallbackById.get(item.id) || {};
+                    return {
+                        id: item.id || item.date || item.url,
+                        date: item.date || fb.date || '2023-01-01',
+                        url: item.url || fb.url || '',
+                        meta: item.meta || fb.meta || '',
+                        title: item.title || fb.title || 'Entrada de blog',
+                        excerpt: item.excerpt || fb.excerpt || '',
+                        image: item.image || fb.image || 'https://placehold.co/600x360/273B30/FAF8F5?text=Blog',
+                        fallback: item.fallback || fb.fallback || 'https://placehold.co/600x360/273B30/FAF8F5?text=Blog'
+                    };
+                });
+
+                blogPosts = merged.sort((a, b) => a.date.localeCompare(b.date));
+                renderBlogViews();
+            } catch (err) {
+                // Mantiene el fallback local si aún no existe posts/index.json
+            }
+        }
+
+        const blogModal = document.getElementById('blog-modal');
+        const modalMeta = document.getElementById('modal-meta');
+        const modalTitle = document.getElementById('modal-title');
+        const modalBody = document.getElementById('modal-body');
+        const embeddedHtmlCache = new Map();
+
+        async function loadEmbeddedPostHtml(post) {
+            if (!post || !post.url) return null;
+            if (embeddedHtmlCache.has(post.url)) return embeddedHtmlCache.get(post.url);
+            try {
+                if (window.location.protocol === 'file:') return null;
+                const response = await fetch(post.url, { cache: 'no-store' });
+                if (!response.ok) return null;
+                const html = await response.text();
+                embeddedHtmlCache.set(post.url, html);
+                return html;
+            } catch (err) {
+                return null;
+            }
+        }
+
+        async function openBlogModal(index) {
+            const post = blogPosts[index];
+            if (!post || !blogModal) return;
+            modalMeta.textContent = post.meta;
+            modalTitle.textContent = post.title;
+            modalBody.innerHTML = '<p class="text-sm text-sage-700">Cargando artículo completo...</p>';
+            blogModal.classList.remove('hidden');
+
+            const remoteHtml = await loadEmbeddedPostHtml(post);
+            if (remoteHtml) {
+                const iframe = document.createElement('iframe');
+                iframe.className = 'w-full min-h-[480px] rounded-2xl border border-sage-200 bg-cream';
+                iframe.setAttribute('sandbox', 'allow-same-origin');
+                iframe.srcdoc = remoteHtml;
+                modalBody.innerHTML = '';
+                modalBody.appendChild(iframe);
+                return;
+            }
+
+            modalBody.innerHTML = `
+                <div class="rounded-2xl border border-sage-200 bg-sand/50 p-8 text-center space-y-2">
+                    <p class="font-serif text-xl font-bold text-sage-900">No se encontró esta referencia</p>
+                    <p class="text-sm text-charcoal/75">
+                        No se pudo cargar el archivo <code class="px-2 py-0.5 rounded bg-sage-100 text-sage-900">${post.url || 'sin ruta definida'}</code>.
+                    </p>
+                </div>
+            `;
+        }
+
+        function closeBlogModal() {
+            if (blogModal) blogModal.classList.add('hidden');
+        }
+
+        window.openBlogModal = openBlogModal;
+        window.closeBlogModal = closeBlogModal;
+
+        if (blogModal) {
+            blogModal.addEventListener('click', (e) => {
+                if (e.target === blogModal) closeBlogModal();
+            });
+        }
+
+        // Render inicial + intento de carga desde posts/index.json en GitHub Pages
+        if (blogSearchInput) {
+            blogSearchInput.addEventListener('input', (e) => {
+                blogSearchQuery = e.target.value || '';
+                renderBlogViews();
+            });
+        }
+        renderBlogViews();
+        loadBlogIndexFromRepo();
+
+        // --- Formulario de Contacto ---
+        const contactForm = document.getElementById('contact-form');
+        const formFeedback = document.getElementById('form-feedback');
+
+        if (contactForm) {
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const nombre = document.getElementById('nombre').value.trim();
+                formFeedback.textContent = `¡Gracias por tu mensaje, ${nombre}! En breve me pondré en contacto contigo.`;
+                formFeedback.className = 'rounded-xl p-4 text-sm font-medium bg-sage-100 text-sage-900 border border-sage-200';
+                contactForm.reset();
+            });
+        }
+
+        // Inicializar vista según hash actual
+        const initialHash = window.location.hash.replace('#', '') || 'inicio';
+        const initialTarget = initialHash === 'aprendizajes-y-logros' ? 'aprendizajes' : initialHash;
+        navigateTo(initialTarget);
+    </script>
+</body>
+</html>

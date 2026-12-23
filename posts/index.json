@@ -1,0 +1,84 @@
+{
+  "posts": [
+    {
+      "id": "bienvenida",
+      "date": "2023-07-09",
+      "url": "posts/2023-07-09-bienvenida.html",
+      "meta": "matifverona · 9 jul 2023 · 3 min de lectura",
+      "title": "¡Te doy la bienvenida a mi blog! Mi Currículum Vitae Online",
+      "excerpt": "Estoy muy feliz de dar inicio a este espacio pensado para compartir acerca de mí, mis experiencias y cada una de las cosas que aprendí.",
+      "image": "posts/images/2023-07-09-bienvenida-1.jpg",
+      "fallback": "https://placehold.co/600x360/273B30/FAF8F5?text=Bienvenidos"
+    },
+    {
+      "id": "bartender",
+      "date": "2023-08-15",
+      "url": "posts/2023-08-15-bartender.html",
+      "meta": "matifverona · 15 ago 2023 · 4 min de lectura",
+      "title": "Mi experiencia como bartender",
+      "excerpt": "Este trabajo ha sido muy importante para mí; por eso siempre lo incluyo en mi CV aunque no se relacione con el puesto al que postulo.",
+      "image": "posts/images/2023-08-15-bartender-1.jpg",
+      "fallback": "https://placehold.co/600x360/355041/FAF8F5?text=Bartender"
+    },
+    {
+      "id": "proposito-trabajo",
+      "date": "2023-11-05",
+      "url": "posts/2023-11-05-proposito-trabajo.html",
+      "meta": "matifverona · 5 nov 2023 · 6 min de lectura",
+      "title": "Propósito de vida: Servir a los demás con tu trabajo",
+      "excerpt": "La verdadera esencia del trabajo va más allá del dinero. Descubre la importancia de encontrar un propósito en tu profesión.",
+      "image": "posts/images/2023-11-05-proposito-trabajo-1.jpg",
+      "fallback": "https://placehold.co/600x360/5C7C6B/FAF8F5?text=Proposito"
+    },
+    {
+      "id": "desarrollo-personal",
+      "date": "2024-02-01",
+      "url": "posts/2024-02-01-desarrollo-personal.html",
+      "meta": "matifverona · 1 feb 2024 · 5 min de lectura",
+      "title": "El fascinante e inspirador proceso del desarrollo personal",
+      "excerpt": "El desarrollo personal es un camino inspirador que fomenta el crecimiento permitiéndonos a futuro lograr algo que hoy no estamos pudiendo conseguir.",
+      "image": "posts/images/2024-02-01-desarrollo-personal-1.jpg",
+      "fallback": "https://placehold.co/600x360/273B30/FAF8F5?text=Desarrollo+Personal"
+    },
+    {
+      "id": "logro-objetivos",
+      "date": "2024-03-08",
+      "url": "posts/2024-03-08-logro-objetivos.html",
+      "meta": "matifverona · 8 mar 2024 · 5 min de lectura",
+      "title": "Logro de objetivos: El resultado de un proceso",
+      "excerpt": "Lograr objetivos es el resultado de un proceso; descubre la importancia de ese camino recorrido más allá del resultado.",
+      "image": "posts/images/2024-03-08-logro-objetivos-1.jpg",
+      "fallback": "https://placehold.co/600x360/355041/FAF8F5?text=Objetivos"
+    },
+    {
+      "id": "resiliencia",
+      "date": "2024-05-12",
+      "url": "posts/2024-05-12-resiliencia.html",
+      "meta": "matifverona · 12 may 2024 · 3 min de lectura",
+      "title": "La resiliencia se asoma entre las nubes",
+      "excerpt": "Las nubes enseñan que los pequeños momentos inspiran grandes reflexiones. Esta vez, la resiliencia: una gran virtud en tiempos de cambio.",
+      "image": "posts/images/2024-05-12-resiliencia-1.jpg",
+      "fallback": "https://placehold.co/600x360/355041/FAF8F5?text=Resiliencia"
+    },
+    {
+      "id": "decisiones",
+      "date": "2024-06-08",
+      "url": "posts/2024-06-08-decisiones.html",
+      "meta": "matifverona · 8 jun 2024 · 6 min de lectura",
+      "title": "¿Querés tomar algo? Sí, decisiones",
+      "excerpt": "Nuestras decisiones determinan nuestra vida. ¿Qué puedes aprender acerca de ellas y cómo tomarlas?",
+      "image": "posts/images/2024-06-08-decisiones-1.jpg",
+      "fallback": "https://placehold.co/600x360/5C7C6B/FAF8F5?text=Decisiones"
+    },
+    {
+      "id": "mentalidad-disney",
+      "date": "2025-10-31",
+      "url": "posts/2025-10-31-mentalidad-disney.html",
+      "meta": "matifverona · 31 oct 2025 · 5 min de lectura",
+      "title": "Mentalidad Disney, vida adulta",
+      "excerpt": "Desde Mickey hasta Aladdin, todos los personajes de Disney nos enseñan valores que día a día pueden guiarnos para llevar una vida de ensueño.",
+      "image": "posts/images/2025-10-31-mentalidad-disney-1.jpg",
+      "fallback": "https://placehold.co/600x360/273B30/FAF8F5?text=Disney"
+    }
+  ]
+}
